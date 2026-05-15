@@ -4,8 +4,6 @@ A focused task management app built with Angular 21. Two views (list + kanban
 board), per-task Pomodoro timer, drag-and-drop, undo/redo, light/dark theme,
 and a glassy "spatial / glow" UI.
 
-Built as a portfolio project to practice modern Angular patterns: standalone
-components, signals, zoneless change detection, Reactive Forms, and Vitest.
 
 ## Stack
 
