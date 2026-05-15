@@ -1,0 +1,54 @@
+<section class="panel">
+  <header class="panel__head">
+    <span class="label">Focus session</span>
+  </header>
+
+  <div class="ring-wrap" [attr.data-phase]="phase()">
+    <svg class="ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" class="ring__bg" />
+      <circle
+        cx="50"
+        cy="50"
+        r="44"
+        class="ring__fg"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="dashOffset()"
+      />
+    </svg>
+    <div class="time">
+      <span class="time__digits">{{ pomodoro.remainingLabel() }}</span>
+      <span class="time__phase">{{ phaseLabel() }}</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    @if (phase() === 'idle' || isOtherTask()) {
+      <button type="button" class="btn-start" (click)="onStart()">
+        <app-icon name="play" [size]="13" /> Start focus
+      </button>
+    } @else {
+      @if (phase() === 'paused') {
+        <button type="button" class="btn-start" (click)="pomodoro.resume()">
+          <app-icon name="play" [size]="13" /> Resume
+        </button>
+      } @else {
+        <button type="button" class="ctrl" (click)="pomodoro.pause()" aria-label="Pause">
+          <app-icon name="pause" />
+        </button>
+      }
+      <button type="button" class="ctrl" (click)="pomodoro.reset()" aria-label="Reset">
+        <app-icon name="undo" />
+      </button>
+      <button type="button" class="ctrl danger" (click)="pomodoro.stop()" aria-label="Stop">
+        <app-icon name="stop" />
+      </button>
+    }
+  </div>
+
+  <div class="dots" aria-hidden="true">
+    <span class="dot" [class.dot--on]="phase() === 'focus' || phase() === 'paused'"></span>
+    <span class="dot" [class.dot--on]="phase() === 'break'"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</section>

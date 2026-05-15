@@ -1,0 +1,136 @@
+<section class="page">
+  <a routerLink="/" class="back">
+    <app-icon name="arrow-left" [size]="13" /> Cancel
+  </a>
+
+  <header class="head">
+    <h1>{{ isEdit() ? 'Edit task' : 'New task' }}</h1>
+    <p class="muted">
+      {{
+        isEdit()
+          ? 'Update fields and save when ready.'
+          : 'Capture the work — add notes if useful.'
+      }}
+    </p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field" [class.shake]="hasError('title')">
+      <label for="title">Title</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Give it a name…"
+        maxlength="120"
+        autocomplete="off"
+      />
+      @if (hasError('title')) {
+        <span class="error">
+          @if (form.controls.title.errors?.['required']) {
+            A title is required.
+          } @else if (form.controls.title.errors?.['maxlength']) {
+            Keep it under 120 characters.
+          }
+        </span>
+      }
+      <span class="count">{{ form.controls.title.value.length }}/120</span>
+    </div>
+
+    <div class="field" [class.shake]="hasError('description')">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="A few lines about what this is…"
+        rows="4"
+      ></textarea>
+      @if (hasError('description')) {
+        <span class="error">Add a short description.</span>
+      }
+    </div>
+
+    <div class="row">
+      <div class="field" [class.shake]="hasError('dueDate')">
+        <label for="dueDate">Due date</label>
+        <input id="dueDate" type="date" formControlName="dueDate" />
+        @if (hasError('dueDate')) {
+          <span class="error">Pick a due date.</span>
+        }
+      </div>
+
+      <div class="field" [class.shake]="hasError('state')">
+        <label>State</label>
+        <div class="segmented" role="radiogroup" aria-label="State">
+          @for (s of tasks.states(); track s.id) {
+            <button
+              type="button"
+              class="seg"
+              [class.seg--active]="form.controls.state.value === s.id"
+              [attr.data-tone]="s.tone"
+              (click)="setState(s.id)"
+              role="radio"
+              [attr.aria-checked]="form.controls.state.value === s.id"
+            >
+              <span class="dot"></span>
+              {{ s.label }}
+            </button>
+          }
+        </div>
+        @if (hasError('state')) {
+          <span class="error">Choose a starting state.</span>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="notes-head">
+        <label>Notes</label>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="addNote()">
+          <app-icon name="plus" [size]="12" /> Add note
+        </button>
+      </div>
+      @if (notesArr.length === 0) {
+        <p class="muted hint">No notes yet — optional, but useful.</p>
+      }
+      <div
+        class="notes-list"
+        formArrayName="notes"
+        [class.shake]="hasNotesError()"
+      >
+        @for (group of notesArr.controls; track $index; let i = $index) {
+          <div class="note-row" [formGroupName]="i">
+            <input
+              type="text"
+              formControlName="text"
+              placeholder="Note text…"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              class="note-remove"
+              (click)="removeNote(i)"
+              aria-label="Remove note"
+            >
+              <app-icon name="x" [size]="13" />
+            </button>
+          </div>
+        }
+      </div>
+      @if (hasNotesError()) {
+        <span class="error">Each note needs some text — or remove the empty ones.</span>
+      }
+    </div>
+
+    <footer class="actions">
+      <a routerLink="/" class="btn btn-ghost">Cancel</a>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="submitting()"
+      >
+        {{ isEdit() ? 'Save changes' : 'Create task' }}
+      </button>
+    </footer>
+  </form>
+</section>

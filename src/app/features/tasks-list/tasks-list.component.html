@@ -1,0 +1,130 @@
+<section class="page">
+  <header class="page__head">
+    <div>
+      <h1>Tasks</h1>
+      <p class="muted">
+        Stay on top of what you owe — switch to the board to drag between columns.
+      </p>
+    </div>
+    <div class="page__stats">
+      <div class="stat">
+        <span class="stat__value">{{ tasks.counters()['open'] }}</span>
+        <span class="stat__label">Open</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ doneTotal() }}</span>
+        <span class="stat__label">Done</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ progressTotal() }}</span>
+        <span class="stat__label">In progress</span>
+      </div>
+    </div>
+  </header>
+
+  @if (tasks.error()) {
+    <app-banner
+      kind="err"
+      [message]="tasks.error() ?? ''"
+      actionLabel="Retry"
+      (action)="tasks.retry()"
+    />
+  }
+
+  <nav class="chips">
+    <button
+      type="button"
+      class="chip"
+      [class.chip--active]="filter() === 'all'"
+      (click)="setFilter('all')"
+    >
+      All
+      <span class="chip__count">{{ tasks.counters()['all'] }}</span>
+    </button>
+    <button
+      type="button"
+      class="chip"
+      [class.chip--active]="filter() === 'open'"
+      (click)="setFilter('open')"
+    >
+      Open
+      <span class="chip__count">{{ tasks.counters()['open'] }}</span>
+    </button>
+    @for (s of tasks.states(); track s.id) {
+      <button
+        type="button"
+        class="chip"
+        [class.chip--active]="filter() === s.id"
+        [attr.data-tone]="s.tone"
+        (click)="setFilter(s.id)"
+      >
+        <span class="chip__dot"></span>
+        {{ s.label }}
+        <span class="chip__count">{{ tasks.counters()[s.id] }}</span>
+      </button>
+    }
+  </nav>
+
+  @if (tasks.loading()) {
+    <div class="grid">
+      @for (i of skeletonRange; track i) {
+        <div class="skeleton"></div>
+      }
+    </div>
+  } @else {
+    @if (paged().length === 0) {
+      <div class="empty">
+        <div class="empty__glyph">
+          <app-icon name="sparkles" [size]="28" />
+        </div>
+        <h2>{{ emptyTitle() }}</h2>
+        <p>{{ emptyHint() }}</p>
+        <a routerLink="/new" class="btn btn-primary">
+          <app-icon name="plus" [size]="13" /> New task
+        </a>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (t of paged(); track t.id) {
+          <app-task-card
+            class="grid__item"
+            [task]="t"
+            (toggle)="onToggle($event)"
+            (remove)="onRemove($event)"
+          />
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+        <footer class="pager">
+          <button
+            type="button"
+            class="pager__btn"
+            (click)="prevPage()"
+            [disabled]="page() === 1"
+          >
+            Prev
+          </button>
+          @for (n of pageNumbers(); track n) {
+            <button
+              type="button"
+              class="pager__num"
+              [class.pager__num--active]="page() === n"
+              (click)="setPage(n)"
+            >
+              {{ n }}
+            </button>
+          }
+          <button
+            type="button"
+            class="pager__btn"
+            (click)="nextPage()"
+            [disabled]="page() === totalPages()"
+          >
+            Next
+          </button>
+        </footer>
+      }
+    }
+  }
+</section>

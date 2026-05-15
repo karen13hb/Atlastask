@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+.timeline {
+  padding: 20px 22px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  display: grid;
+  gap: 14px;
+}
+.label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.track {
+  display: grid;
+  gap: 10px;
+  position: relative;
+}
+.track::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--border);
+}
+.point {
+  --c: var(--state-todo);
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+.point[data-tone='progress'] {
+  --c: var(--state-progress);
+}
+.point[data-tone='review'] {
+  --c: var(--state-review);
+}
+.point[data-tone='blocked'] {
+  --c: var(--state-blocked);
+}
+.point[data-tone='done'] {
+  --c: var(--state-done);
+}
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c);
+  background: var(--bg-1);
+  z-index: 1;
+}
+.dot--last {
+  background: var(--c);
+  box-shadow: 0 0 12px var(--c);
+}
+.text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}

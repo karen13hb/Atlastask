@@ -1,0 +1,138 @@
+@if (task(); as t) {
+  <section class="detail">
+    <a routerLink="/" class="back">
+      <app-icon name="arrow-left" [size]="13" /> Back
+    </a>
+
+    <div class="detail__grid">
+      <main class="main">
+        <h1 class="title">{{ t.title }}</h1>
+        @if (t.description) {
+          <p class="desc">{{ t.description }}</p>
+        }
+
+        <div class="meta">
+          <div class="meta__cell">
+            <span class="meta__label">Due date</span>
+            <span class="meta__value">{{ fmtDateLong(t.dueDate) }}</span>
+          </div>
+          <div class="meta__cell">
+            <span class="meta__label">Current state</span>
+            <span class="meta__value">
+              <span
+                class="pill"
+                [attr.data-tone]="currentState()?.tone || 'todo'"
+              >
+                <span class="dot"></span>
+                {{ currentState()?.label || t.state }}
+              </span>
+            </span>
+          </div>
+          <div class="meta__cell">
+            <span class="meta__label">Created</span>
+            <span class="meta__value">{{ fmtDateLong(t.createdAt) }}</span>
+          </div>
+        </div>
+
+        <section class="notes">
+          <header class="notes__head">
+            <span class="notes__title">
+              <app-icon name="note" [size]="14" />
+              <strong>Notes</strong>
+              <span class="notes__count">
+                {{ t.notes.length }} {{ t.notes.length === 1 ? 'entry' : 'entries' }}
+              </span>
+            </span>
+          </header>
+
+          <ul class="notes__list">
+            @for (n of t.notes; track n.id) {
+              <li class="note">
+                <div class="note__body">
+                  <p class="note__text">{{ n.text }}</p>
+                  <span class="note__date">{{ fmtDateLong(n.createdAt) }}</span>
+                </div>
+                <button
+                  type="button"
+                  class="note__remove"
+                  (click)="onRemoveNote(n.id)"
+                  aria-label="Remove note"
+                >
+                  <app-icon name="x" [size]="14" />
+                </button>
+              </li>
+            }
+          </ul>
+
+          <div class="add-note">
+            <textarea
+              (keydown)="onNoteKeydown($event)"
+              placeholder="Add a note… (⌘+Enter to submit)"
+              rows="2"
+              (input)="onNoteInput($event)"
+              [value]="draftNote()"
+            ></textarea>
+            <button
+              type="button"
+              class="btn-add"
+              (click)="onAddNote()"
+              [disabled]="!draftNote().trim()"
+            >
+              Add
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="side">
+        <app-pomodoro-panel [taskId]="t.id" />
+
+        <section class="states-card">
+          <span class="label">State</span>
+          <div class="state-pills">
+            @for (s of tasks.states(); track s.id) {
+              <button
+                type="button"
+                class="state-pill"
+                [class.is-active]="s.id === t.state"
+                [attr.data-tone]="s.tone"
+                (click)="onChangeState(s.id)"
+              >
+                <span class="dot"></span>
+                {{ s.label }}
+              </button>
+            }
+          </div>
+          <div class="row">
+            <a [routerLink]="['/task', t.id, 'edit']" class="btn">
+              <app-icon name="edit" [size]="13" /> Edit
+            </a>
+            <button type="button" class="btn btn-danger icon" (click)="confirmDelete.set(true)" aria-label="Delete">
+              <app-icon name="trash" [size]="14" />
+            </button>
+          </div>
+        </section>
+
+        <app-timeline [history]="t.history" />
+      </aside>
+    </div>
+  </section>
+
+  @if (confirmDelete()) {
+    <app-confirm-dialog
+      title="Delete this task?"
+      [message]="'This will remove \'' + t.title + '\'. You can undo right after.'"
+      confirmLabel="Delete"
+      [danger]="true"
+      (confirm)="onDelete()"
+      (cancel)="confirmDelete.set(false)"
+    />
+  }
+} @else {
+  @if (!tasks.loading()) {
+    <section class="missing">
+      <h1>Task not found</h1>
+      <a routerLink="/" class="btn">Back to tasks</a>
+    </section>
+  }
+}

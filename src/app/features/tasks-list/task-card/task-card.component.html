@@ -1,0 +1,74 @@
+<article
+  class="card"
+  [class.card--done]="task().completed"
+  [class.card--focus]="isFocused()"
+  [class.card--overdue]="overdue()"
+>
+  <button
+    type="button"
+    class="checkbox"
+    [class.is-checked]="task().completed"
+    (click)="toggle.emit(task().id)"
+    [attr.aria-label]="task().completed ? 'Mark incomplete' : 'Mark complete'"
+  >
+    @if (task().completed) {
+      <app-icon name="check" [size]="13" />
+    }
+  </button>
+
+  <a [routerLink]="['/task', task().id]" class="body">
+    <h3 class="title">{{ task().title }}</h3>
+    @if (task().description) {
+      <p class="desc">{{ task().description }}</p>
+    }
+  </a>
+
+  <div class="meta">
+    @if (task().notes.length > 0) {
+      <span class="meta__chip" [title]="task().notes.length + ' note(s)'">
+        <app-icon name="note" [size]="12" />
+        {{ task().notes.length }}
+      </span>
+    }
+  </div>
+
+  <div class="due" [class.due--overdue]="overdue()">
+    {{ dueLabel() }}
+  </div>
+
+  <div class="state">
+    <app-state-pill [state]="state()" />
+  </div>
+
+  <div class="menu-wrap" (appClickOutside)="menuOpen.set(false)">
+    <button
+      type="button"
+      class="menu-btn"
+      (click)="menuOpen.update((v) => !v)"
+      aria-label="More actions"
+    >
+      <app-icon name="menu" />
+    </button>
+    @if (menuOpen()) {
+      <div class="menu">
+        <a [routerLink]="['/task', task().id]" (click)="menuOpen.set(false)">
+          <app-icon name="chevron-right" [size]="12" /> Open
+        </a>
+        <a [routerLink]="['/task', task().id, 'edit']" (click)="menuOpen.set(false)">
+          <app-icon name="edit" [size]="12" /> Edit
+        </a>
+        <button type="button" (click)="onStartFocus(); menuOpen.set(false)">
+          <app-icon name="play" [size]="12" /> Start focus
+        </button>
+        <div class="menu__sep"></div>
+        <button
+          type="button"
+          class="danger"
+          (click)="remove.emit(task().id); menuOpen.set(false)"
+        >
+          <app-icon name="trash" [size]="12" /> Delete
+        </button>
+      </div>
+    }
+  </div>
+</article>

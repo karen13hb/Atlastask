@@ -1,0 +1,12 @@
+<section class="timeline">
+  <span class="label">Timeline</span>
+  <ol class="track">
+    @for (p of points(); track $index) {
+      <li class="point" [attr.data-tone]="p.state?.tone || 'todo'">
+        <span class="dot" [class.dot--last]="p.isLast"></span>
+        <span class="text">{{ p.state?.label || p.rawId }}</span>
+        <span class="date">{{ p.date }}</span>
+      </li>
+    }
+  </ol>
+</section>
