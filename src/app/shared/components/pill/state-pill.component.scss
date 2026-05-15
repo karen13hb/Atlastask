@@ -1,0 +1,54 @@
+:host {
+  display: inline-flex;
+}
+.pill {
+  --c: var(--state-todo);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+  color: color-mix(in srgb, var(--c) 92%, var(--text));
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.pill:hover {
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+.pill--active {
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+  border-color: color-mix(in srgb, var(--c) 42%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--c) 28%, transparent);
+}
+.pill[data-tone='todo'] {
+  --c: var(--state-todo);
+}
+.pill[data-tone='progress'] {
+  --c: var(--state-progress);
+}
+.pill[data-tone='review'] {
+  --c: var(--state-review);
+}
+.pill[data-tone='blocked'] {
+  --c: var(--state-blocked);
+}
+.pill[data-tone='done'] {
+  --c: var(--state-done);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--c);
+  box-shadow: 0 0 8px currentColor;
+}
+.label {
+  white-space: nowrap;
+}

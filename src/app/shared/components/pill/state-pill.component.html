@@ -1,0 +1,6 @@
+@if (state(); as s) {
+  <span class="pill" [class.pill--active]="active()" [attr.data-tone]="s.tone">
+    <span class="dot"></span>
+    <span class="label">{{ s.label }}</span>
+  </span>
+}

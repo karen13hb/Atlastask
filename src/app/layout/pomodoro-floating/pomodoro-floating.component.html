@@ -1,0 +1,37 @@
+@if (visible()) {
+  <div class="pill" [attr.data-phase]="pomodoro.state().phase">
+    <a
+      [routerLink]="['/task', pomodoro.state().taskId]"
+      class="info"
+      [title]="taskTitle()"
+    >
+      <svg class="ring" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15" class="ring__bg" />
+        <circle
+          cx="18"
+          cy="18"
+          r="15"
+          class="ring__fg"
+          [attr.stroke-dasharray]="circumference"
+          [attr.stroke-dashoffset]="dashOffset()"
+        />
+      </svg>
+      <span class="time">{{ pomodoro.remainingLabel() }}</span>
+      <span class="title">{{ taskTitle() }}</span>
+    </a>
+    <div class="ctrls">
+      @if (pomodoro.state().phase === 'paused') {
+        <button type="button" (click)="pomodoro.resume()" aria-label="Resume">
+          <app-icon name="play" [size]="12" />
+        </button>
+      } @else {
+        <button type="button" (click)="pomodoro.pause()" aria-label="Pause">
+          <app-icon name="pause" [size]="12" />
+        </button>
+      }
+      <button type="button" (click)="pomodoro.stop()" aria-label="Stop">
+        <app-icon name="x" [size]="13" />
+      </button>
+    </div>
+  </div>
+}

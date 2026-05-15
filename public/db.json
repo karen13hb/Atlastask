@@ -1,0 +1,118 @@
+{
+  "states": [
+    { "id": "new", "label": "New", "tone": "todo" },
+    { "id": "active", "label": "Active", "tone": "progress" },
+    { "id": "resolved", "label": "Resolved", "tone": "review" },
+    { "id": "closed", "label": "Closed", "tone": "done" }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Complete Project Proposal",
+      "description": "Prepare and submit the project proposal for approval.",
+      "dueDate": "2023-12-15",
+      "state": "active",
+      "completed": false,
+      "notes": [
+        { "id": "1", "text": "Check proposal guidelines", "createdAt": "2023-12-01T09:00:00Z" },
+        { "id": "2", "text": "Include budget estimates", "createdAt": "2023-12-01T09:00:00Z" }
+      ],
+      "history": [
+        { "state": "new", "at": "2023-12-01T09:00:00Z" },
+        { "state": "active", "at": "2023-12-05T09:00:00Z" }
+      ],
+      "createdAt": "2023-12-01T09:00:00Z",
+      "order": 0
+    },
+    {
+      "id": "2",
+      "title": "Design Wireframes",
+      "description": "Create wireframes for the user interface.",
+      "dueDate": "2023-12-20",
+      "state": "active",
+      "completed": false,
+      "notes": [
+        { "id": "3", "text": "Review design patterns", "createdAt": "2023-12-02T09:00:00Z" },
+        { "id": "4", "text": "Seek feedback from the team", "createdAt": "2023-12-02T09:00:00Z" }
+      ],
+      "history": [
+        { "state": "new", "at": "2023-12-02T09:00:00Z" },
+        { "state": "active", "at": "2023-12-06T09:00:00Z" }
+      ],
+      "createdAt": "2023-12-02T09:00:00Z",
+      "order": 1
+    },
+    {
+      "id": "3",
+      "title": "Implement User Authentication",
+      "description": "Develop user authentication functionality.",
+      "dueDate": "2023-12-25",
+      "state": "active",
+      "completed": false,
+      "notes": [
+        { "id": "5", "text": "Research secure authentication methods", "createdAt": "2023-12-03T09:00:00Z" },
+        { "id": "6", "text": "Implement password hashing", "createdAt": "2023-12-03T09:00:00Z" }
+      ],
+      "history": [
+        { "state": "new", "at": "2023-12-03T09:00:00Z" },
+        { "state": "active", "at": "2023-12-07T09:00:00Z" }
+      ],
+      "createdAt": "2023-12-03T09:00:00Z",
+      "order": 2
+    },
+    {
+      "id": "4",
+      "title": "Write API Documentation",
+      "description": "Document the RESTful API for external developers.",
+      "dueDate": "2023-12-30",
+      "state": "active",
+      "completed": false,
+      "notes": [
+        { "id": "7", "text": "Use Swagger/OpenAPI for documentation", "createdAt": "2023-12-04T09:00:00Z" },
+        { "id": "8", "text": "Provide clear examples", "createdAt": "2023-12-04T09:00:00Z" }
+      ],
+      "history": [
+        { "state": "new", "at": "2023-12-04T09:00:00Z" },
+        { "state": "active", "at": "2023-12-08T09:00:00Z" }
+      ],
+      "createdAt": "2023-12-04T09:00:00Z",
+      "order": 3
+    },
+    {
+      "id": "5",
+      "title": "Bug Fixes and Testing",
+      "description": "Address reported bugs and perform thorough testing.",
+      "dueDate": "2024-01-05",
+      "state": "active",
+      "completed": false,
+      "notes": [
+        { "id": "9", "text": "Create test cases for critical scenarios", "createdAt": "2023-12-05T09:00:00Z" },
+        { "id": "10", "text": "Perform regression testing", "createdAt": "2023-12-05T09:00:00Z" }
+      ],
+      "history": [
+        { "state": "new", "at": "2023-12-05T09:00:00Z" },
+        { "state": "active", "at": "2023-12-09T09:00:00Z" }
+      ],
+      "createdAt": "2023-12-05T09:00:00Z",
+      "order": 4
+    },
+    {
+      "id": "6",
+      "title": "Project Deployment",
+      "description": "Prepare for and deploy the project to production.",
+      "dueDate": "2024-01-10",
+      "state": "active",
+      "completed": false,
+      "notes": [
+        { "id": "11", "text": "Coordinate with DevOps for deployment", "createdAt": "2023-12-06T09:00:00Z" },
+        { "id": "12", "text": "Monitor performance after deployment", "createdAt": "2023-12-06T09:00:00Z" }
+      ],
+      "history": [
+        { "state": "new", "at": "2023-12-06T09:00:00Z" },
+        { "state": "active", "at": "2023-12-10T09:00:00Z" }
+      ],
+      "createdAt": "2023-12-06T09:00:00Z",
+      "order": 5
+    }
+  ]
+}

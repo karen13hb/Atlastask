@@ -1,0 +1,35 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  animation: fadeIn 220ms var(--ease);
+}
+.dialog {
+  max-width: 400px;
+  width: calc(100% - 48px);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 12px;
+  animation: slideUp 260ms var(--ease);
+}
+h3 {
+  font-size: 18px;
+}
+p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,0 +1,9 @@
+<div class="banner" [attr.data-kind]="kind()">
+  <span class="banner__message">{{ message() }}</span>
+  @if (actionLabel(); as label) {
+    <button type="button" class="banner__action" (click)="action.emit()">
+      <app-icon name="undo" />
+      {{ label }}
+    </button>
+  }
+</div>

@@ -1,0 +1,19 @@
+<div class="toaster" aria-live="polite">
+  @for (t of toasts.toasts(); track t.id) {
+    <div class="toast" [attr.data-kind]="t.kind">
+      <span class="dot"></span>
+      <span class="msg">{{ t.message }}</span>
+      @if (t.action; as a) {
+        <button type="button" class="action" (click)="a.onClick(); toasts.dismiss(t.id)">
+          {{ a.label }}
+          @if (a.kbd) {
+            <kbd>{{ a.kbd }}</kbd>
+          }
+        </button>
+      }
+      <button type="button" class="close" (click)="toasts.dismiss(t.id)" aria-label="Dismiss">
+        <app-icon name="x" [size]="13" />
+      </button>
+    </div>
+  }
+</div>

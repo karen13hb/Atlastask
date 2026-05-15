@@ -1,0 +1,90 @@
+:host {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 250;
+}
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--shadow-md), var(--accent-glow);
+  animation: slideUp 280ms var(--ease);
+}
+.pill[data-phase='break'] {
+  box-shadow:
+    var(--shadow-md),
+    0 0 32px color-mix(in srgb, var(--state-done) 45%, transparent);
+}
+.pill[data-phase='paused'] {
+  box-shadow: var(--shadow-md);
+  opacity: 0.85;
+}
+.info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px 0 4px;
+  max-width: 320px;
+}
+.info:hover .title {
+  color: var(--text);
+}
+.ring {
+  width: 28px;
+  height: 28px;
+  transform: rotate(-90deg);
+}
+.ring__bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 3;
+}
+.ring__fg {
+  fill: none;
+  stroke: var(--accent-1);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 200ms linear;
+  filter: drop-shadow(0 0 4px var(--accent-1));
+}
+[data-phase='break'] .ring__fg {
+  stroke: var(--state-done);
+  filter: drop-shadow(0 0 4px var(--state-done));
+}
+.time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 44px;
+}
+.title {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctrls {
+  display: flex;
+  gap: 2px;
+}
+.ctrls button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+.ctrls button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}

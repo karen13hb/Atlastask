@@ -1,0 +1,61 @@
+<header class="top">
+  <div class="brand">
+    <div class="brand__avatar">{{ initial() }}</div>
+    <div class="brand__name">Atlas</div>
+    <span class="brand__chip">tasks</span>
+  </div>
+
+  <div class="search">
+    <app-icon name="search" [size]="15" />
+    <input
+      #searchInput
+      type="search"
+      placeholder="Search tasks, notes…"
+      [value]="search.query()"
+      (input)="onSearch($event)"
+      (keydown.escape)="onEsc()"
+    />
+    <kbd class="kbd-hint">⌘K</kbd>
+  </div>
+
+  <nav class="views">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="view-btn"
+    >
+      <app-icon name="list" [size]="14" />
+      List
+    </a>
+    <a routerLink="/board" routerLinkActive="active" class="view-btn">
+      <app-icon name="board" [size]="14" />
+      Board
+    </a>
+  </nav>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="icon-btn"
+      (click)="theme.toggleMode()"
+      [title]="isDark() ? 'Switch to light' : 'Switch to dark'"
+      aria-label="Toggle theme mode"
+    >
+      @if (isDark()) {
+        <app-icon name="sun" />
+      } @else {
+        <app-icon name="moon" />
+      }
+    </button>
+
+    <a routerLink="/states" class="icon-btn" title="Manage states" aria-label="States">
+      <app-icon name="sliders" />
+    </a>
+
+    <a routerLink="/new" class="new-btn">
+      <app-icon name="plus" [size]="14" />
+      New
+    </a>
+  </div>
+</header>

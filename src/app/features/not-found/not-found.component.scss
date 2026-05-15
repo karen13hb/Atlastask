@@ -1,0 +1,18 @@
+.nf {
+  max-width: 480px;
+  margin: 80px auto;
+  text-align: center;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+h1 {
+  font-size: 64px;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+p {
+  color: var(--text-muted);
+}

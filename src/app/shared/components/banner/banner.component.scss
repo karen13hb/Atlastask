@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.banner[data-kind='err'] {
+  background: color-mix(in srgb, var(--err) 10%, transparent);
+  border-color: color-mix(in srgb, var(--err) 32%, transparent);
+  color: color-mix(in srgb, var(--err) 96%, var(--text));
+}
+.banner__message {
+  font-size: 13.5px;
+}
+.banner__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+}
+.banner__action:hover {
+  background: var(--surface-hover);
+}

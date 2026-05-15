@@ -1,0 +1,22 @@
+<div class="backdrop" (click)="cancel.emit()">
+  <div class="dialog" role="dialog" (click)="$event.stopPropagation()">
+    <h3>{{ title() }}</h3>
+    @if (message(); as m) {
+      <p>{{ m }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" (click)="cancel.emit()">
+        {{ cancelLabel() }}
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.btn-danger]="danger()"
+        [class.btn-primary]="!danger()"
+        (click)="confirm.emit()"
+      >
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</div>
