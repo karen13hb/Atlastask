@@ -129,9 +129,25 @@
     />
   }
 } @else {
-  @if (!tasks.loading()) {
+  @if (tasks.loading()) {
+    <section class="missing">
+      <p class="muted">Loading task…</p>
+    </section>
+  } @else if (tasks.error()) {
+    <section class="missing">
+      <h1>Couldn’t load</h1>
+      <p class="muted">{{ tasks.error() }}</p>
+      <div class="missing__actions">
+        <a routerLink="/" class="btn">Back to tasks</a>
+        <button type="button" class="btn btn-primary" (click)="tasks.retry()">Retry</button>
+      </div>
+    </section>
+  } @else {
     <section class="missing">
       <h1>Task not found</h1>
+      <p class="muted">
+        This task may have been deleted, or the link is broken.
+      </p>
       <a routerLink="/" class="btn">Back to tasks</a>
     </section>
   }

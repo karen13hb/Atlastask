@@ -1,0 +1,117 @@
+<section class="page">
+  <a routerLink="/" class="back">
+    <app-icon name="arrow-left" [size]="13" /> Back
+  </a>
+
+  <header class="head">
+    <h1>States</h1>
+    <p class="muted">
+      Configure your workflow columns. Removing a state moves its tasks to the first remaining one.
+    </p>
+  </header>
+
+  <ul class="list">
+    @for (s of tasks.states(); track s.id) {
+      <li class="row" [attr.data-tone]="s.tone">
+        <span class="dot"></span>
+        @if (editingId() === s.id) {
+          <input
+            class="row__input"
+            type="text"
+            [value]="editingLabel()"
+            (input)="editingLabel.set($any($event.target).value)"
+            (keydown.enter)="saveEdit(s)"
+            (keydown.escape)="cancelEdit()"
+            autofocus
+          />
+        } @else {
+          <span class="row__label">{{ s.label }}</span>
+        }
+        <span class="row__count">{{ tasks.counters()[s.id] }} tasks</span>
+        <div class="row__tones">
+          @for (tone of tones; track tone) {
+            <button
+              type="button"
+              class="tone"
+              [class.tone--active]="s.tone === tone"
+              [attr.data-tone]="tone"
+              (click)="updateTone(s, tone)"
+              [attr.aria-label]="tone"
+            ></button>
+          }
+        </div>
+        <div class="row__actions">
+          @if (editingId() === s.id) {
+            <button type="button" class="btn btn-primary btn-sm" (click)="saveEdit(s)">
+              Save
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="cancelEdit()">
+              Cancel
+            </button>
+          } @else {
+            <button type="button" class="icon-btn" (click)="startEdit(s)" aria-label="Rename">
+              <app-icon name="edit" [size]="13" />
+            </button>
+            <button
+              type="button"
+              class="icon-btn danger"
+              (click)="askRemove(s)"
+              [disabled]="tasks.states().length <= 1"
+              aria-label="Remove"
+            >
+              <app-icon name="trash" [size]="13" />
+            </button>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+
+  <div class="add" [attr.data-tone]="newTone()">
+    <span class="dot"></span>
+    <input
+      type="text"
+      placeholder="New state label…"
+      [value]="newLabel()"
+      (input)="newLabel.set($any($event.target).value)"
+      (keydown.enter)="onAdd()"
+    />
+    <div class="row__tones">
+      @for (tone of tones; track tone) {
+        <button
+          type="button"
+          class="tone"
+          [class.tone--active]="newTone() === tone"
+          [attr.data-tone]="tone"
+          (click)="newTone.set(tone)"
+          [attr.aria-label]="tone"
+        ></button>
+      }
+    </div>
+    <button
+      type="button"
+      class="btn btn-primary btn-sm"
+      (click)="onAdd()"
+      [disabled]="!newLabel().trim()"
+    >
+      <app-icon name="plus" [size]="12" /> Add state
+    </button>
+  </div>
+</section>
+
+@if (toRemove(); as s) {
+  <app-confirm-dialog
+    title="Remove this state?"
+    [message]="
+      'Tasks in \'' +
+      s.label +
+      '\' will move to \'' +
+      fallbackLabel() +
+      '\'.'
+    "
+    confirmLabel="Remove"
+    [danger]="true"
+    (confirm)="confirmRemove()"
+    (cancel)="toRemove.set(null)"
+  />
+}

@@ -9,6 +9,7 @@ import {
   WorkflowState,
 } from '../models/task.model';
 import { newId, nowIso } from '../utils/date.utils';
+import { ToastService } from './toast.service';
 
 const STORAGE_KEY = 'atlas.db.v2';
 const SIMULATED_DELAY = 200;
@@ -19,6 +20,8 @@ const sleep = (ms: number) =>
 @Injectable({ providedIn: 'root' })
 export class TaskService {
   private readonly http = inject(HttpClient);
+  private readonly toast = inject(ToastService);
+  private quotaWarned = false;
 
   readonly tasks = signal<Task[]>([]);
   readonly states = signal<WorkflowState[]>([]);
@@ -312,8 +315,18 @@ export class TaskService {
     try {
       const snap: DbSnapshot = { tasks, states };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
-    } catch {
-      /* ignore quota / disabled */
+    } catch (err) {
+      const isQuota =
+        err instanceof DOMException && err.name === 'QuotaExceededError';
+      if (isQuota && !this.quotaWarned) {
+        this.quotaWarned = true;
+        queueMicrotask(() =>
+          this.toast.err(
+            'Storage is full — your changes won’t survive a reload.'
+          )
+        );
+      }
+      console.error('Persist failed', err);
     }
   }
 }

@@ -1,0 +1,133 @@
+<section class="page">
+  <header class="page__head">
+    <div>
+      <h1>Board</h1>
+      <p class="muted">
+        Stay on top of what you owe — drag to reorder, double-tap state pills to change.
+      </p>
+    </div>
+    <div class="page__stats">
+      <div class="stat">
+        <span class="stat__value">{{ tasks.counters()['open'] }}</span>
+        <span class="stat__label">Open</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ doneTotal() }}</span>
+        <span class="stat__label">Done</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ progressTotal() }}</span>
+        <span class="stat__label">In progress</span>
+      </div>
+    </div>
+  </header>
+
+  @if (tasks.error()) {
+    <app-banner
+      kind="err"
+      [message]="tasks.error() ?? ''"
+      actionLabel="Retry"
+      (action)="tasks.retry()"
+    />
+  }
+
+  <nav class="chips">
+    <button
+      type="button"
+      class="chip"
+      [class.chip--active]="filter() === 'all'"
+      (click)="filter.set('all')"
+    >
+      All
+      <span class="chip__count">{{ tasks.counters()['all'] }}</span>
+    </button>
+    <button
+      type="button"
+      class="chip"
+      [class.chip--active]="filter() === 'open'"
+      (click)="filter.set('open')"
+    >
+      Open
+      <span class="chip__count">{{ tasks.counters()['open'] }}</span>
+    </button>
+    @for (s of visibleStates(); track s.id) {
+      <button
+        type="button"
+        class="chip"
+        [class.chip--active]="filter() === s.id"
+        [attr.data-tone]="s.tone"
+        (click)="filter.set(s.id)"
+      >
+        <span class="chip__dot"></span>
+        {{ s.label }}
+        <span class="chip__count">{{ tasks.counters()[s.id] }}</span>
+      </button>
+    }
+  </nav>
+
+  @if (tasks.loading()) {
+    <div class="board">
+      @for (i of [0, 1, 2, 3, 4]; track i) {
+        <div class="col col--skel">
+          <div class="skel-head"></div>
+          <div class="skel-card"></div>
+          <div class="skel-card"></div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="board" cdkDropListGroup>
+      @for (state of activeStates(); track state.id) {
+        <section class="col" [attr.data-tone]="state.tone">
+          <header class="col__head">
+            <span class="col__title">
+              <span class="dot"></span>
+              <strong>{{ state.label }}</strong>
+            </span>
+            <span class="col__count">{{ tasksByState(state.id).length }}</span>
+          </header>
+          <div
+            class="col__body"
+            cdkDropList
+            [cdkDropListData]="state.id"
+            (cdkDropListDropped)="onDrop($event)"
+          >
+            @for (t of tasksByState(state.id); track t.id) {
+              <article
+                cdkDrag
+                [cdkDragData]="t.id"
+                class="kcard"
+                [class.kcard--done]="t.completed"
+                [class.kcard--overdue]="isOverdue(t.dueDate, t.completed)"
+              >
+                <a [routerLink]="['/task', t.id]" class="kcard__link">
+                  <h3 class="kcard__title">{{ t.title }}</h3>
+                  @if (t.description) {
+                    <p class="kcard__desc">{{ t.description }}</p>
+                  }
+                  <footer class="kcard__foot">
+                    <span class="kcard__date" [class.is-overdue]="isOverdue(t.dueDate, t.completed)">
+                      {{ fmtShort(t.dueDate) }}
+                    </span>
+                    @if (t.notes.length > 0) {
+                      <span class="kcard__meta">
+                        <app-icon name="note" [size]="11" /> {{ t.notes.length }}
+                      </span>
+                    }
+                  </footer>
+                </a>
+              </article>
+            }
+            <a
+              [routerLink]="['/new']"
+              [queryParams]="{ state: state.id }"
+              class="add-task"
+            >
+              <app-icon name="plus" [size]="13" /> Add task
+            </a>
+          </div>
+        </section>
+      }
+    </div>
+  }
+</section>

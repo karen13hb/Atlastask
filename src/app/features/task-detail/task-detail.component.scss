@@ -305,6 +305,10 @@
   gap: 16px;
   justify-items: center;
 }
+.missing__actions {
+  display: flex;
+  gap: 8px;
+}
 
 @media (max-width: 880px) {
   .detail__grid {

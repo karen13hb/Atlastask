@@ -1,0 +1,166 @@
+:host {
+  display: block;
+}
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+  display: grid;
+  gap: 22px;
+  animation: fadeIn 320ms var(--ease);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 6px 10px 6px 6px;
+  border-radius: 999px;
+  align-self: start;
+}
+.back:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+.muted {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  max-width: 560px;
+}
+.list {
+  display: grid;
+  gap: 8px;
+}
+.row,
+.add {
+  --c: var(--state-todo);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.row[data-tone='todo'],
+.add[data-tone='todo'] {
+  --c: var(--state-todo);
+}
+.row[data-tone='progress'],
+.add[data-tone='progress'] {
+  --c: var(--state-progress);
+}
+.row[data-tone='review'],
+.add[data-tone='review'] {
+  --c: var(--state-review);
+}
+.row[data-tone='blocked'],
+.add[data-tone='blocked'] {
+  --c: var(--state-blocked);
+}
+.row[data-tone='done'],
+.add[data-tone='done'] {
+  --c: var(--state-done);
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.row__label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.row__input {
+  width: 100%;
+}
+.row__count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.row__tones {
+  display: flex;
+  gap: 4px;
+}
+.tone {
+  --c2: var(--state-todo);
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--c2);
+  cursor: pointer;
+  opacity: 0.5;
+}
+.tone[data-tone='todo'] {
+  --c2: var(--state-todo);
+}
+.tone[data-tone='progress'] {
+  --c2: var(--state-progress);
+}
+.tone[data-tone='review'] {
+  --c2: var(--state-review);
+}
+.tone[data-tone='blocked'] {
+  --c2: var(--state-blocked);
+}
+.tone[data-tone='done'] {
+  --c2: var(--state-done);
+}
+.tone:hover {
+  opacity: 0.85;
+}
+.tone--active {
+  opacity: 1;
+  border-color: var(--text);
+  box-shadow: 0 0 12px var(--c2);
+}
+.row__actions {
+  display: flex;
+  gap: 4px;
+}
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--text-dim);
+}
+.icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.icon-btn.danger:hover {
+  color: var(--err);
+}
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+@media (max-width: 880px) {
+  .row,
+  .add {
+    grid-template-columns: auto 1fr;
+  }
+  .row__count,
+  .row__tones {
+    display: none;
+  }
+}
